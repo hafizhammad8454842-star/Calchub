@@ -218,19 +218,156 @@ footer a:hover{color:#fff}
 .page-head{padding:40px 0 6px}
 .page-head h1{font-size:clamp(1.8rem,4.4vw,2.6rem);margin:0 0 10px}
 .page-head p{color:var(--muted);max-width:72ch;margin:0}
+/* ---------- tablet & mobile (desktop above 1024px is untouched) ---------- */
+@media (max-width:1024px){
+  html{-webkit-text-size-adjust:100%}
+  body{overflow-x:clip}
+  .wrap{padding:0 20px}
+  img,svg{max-width:100%}
+  /* header: brand + theme on row one, nav as one even row below */
+  .top-in{gap:8px 12px;padding:10px 0 12px}
+  .brand{min-width:0}
+  .theme-btn{margin-left:auto;min-height:44px;padding:9px 14px}
+  nav.main{order:3;flex:1 1 100%;width:100%;margin-left:0;display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  nav.main a{display:flex;align-items:center;justify-content:center;text-align:center;
+    min-height:44px;padding:10px 4px;font-size:.9rem;line-height:1.25}
+  /* comfortable tap targets + no iOS focus zoom */
+  input[type=number],input[type=date],input[type=text],select,textarea{font-size:16px;min-height:50px}
+  select{padding-right:34px}
+  .searchbar input{font-size:16px;min-height:50px}
+  .btn{min-height:48px}
+  .chip{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px}
+  .fbtn{min-height:48px}
+  footer a{display:inline-block;padding:6px 0}
+  /* grids reflow instead of squeezing */
+  .grid{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))}
+  .cat-band{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+  .steps{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+  .card h3,.card p,.cat-card p,.step p{overflow-wrap:break-word}
+  .mono{overflow-wrap:anywhere}
+  /* tool pages */
+  .panel{padding:20px}
+  .field label{font-size:.95rem}
+  .input-row .unit{min-width:44px;padding:0 10px}
+  .rrow{gap:12px}
+  .rrow .k{min-width:0;overflow-wrap:break-word}
+  .rrow .v{min-width:0;overflow-wrap:anywhere}
+  .formula .f{overflow-wrap:anywhere;line-height:1.55}
+  .crumbs{line-height:1.5;overflow-wrap:break-word}
+  details.faq summary{min-height:48px;display:flex;align-items:center}
+  /* tables fit the panel — no sideways scrolling */
+  .tbl-wrap{overflow-x:hidden}
+  table{table-layout:fixed}
+  th,td{padding:8px 6px;overflow-wrap:anywhere}
+  th{font-size:.72rem}
+  td{font-size:.8rem}
+  /* chart labels stay readable when the SVG scales down */
+  .chart-box svg text{font-size:16px}
+  .legend{font-size:.9rem}
+}
 @media (max-width:880px){
   .tool-layout{grid-template-columns:1fr}
   .result-panel{position:static}
   .foot-grid{grid-template-columns:1fr 1fr}
-  nav.main{order:3;width:100%;margin-left:0}
-  .theme-btn{margin-left:auto}
+  .cat-band{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:520px){
+/* tablet (portrait & landscape): form and result side by side */
+@media (min-width:700px) and (max-width:1024px){
+  .tool-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  .result-panel{position:sticky;top:128px}
+  .hero{padding:44px 0 40px}
+  .searchbar .box{min-height:52px}
+  .keypad button{min-height:54px}
+}
+/* ---------- phones ---------- */
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  header.top{position:static}
+  .top-in{padding:10px 0 12px}
+  .mark{width:38px;height:38px}
+  .brand .word{font-size:1.18rem}
+  .brand small{display:none}
+  .theme-btn{padding:9px 12px}
+  nav.main{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  nav.main a{font-size:.88rem;padding:10px 2px}
+  .hero{padding:34px 0 30px}
+  .hero h1{font-size:1.85rem}
+  .hero p.lead{font-size:1rem}
+  .searchbar{flex-direction:column;max-width:none}
+  .searchbar .box{flex:none;width:100%;min-height:52px}
+  .searchbar .btn{width:100%;min-height:52px}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .hero-stats div b{font-size:1.25rem}
+  section.block{padding:34px 0 6px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:16px}
+  .sec-head h2{font-size:1.5rem}
+  .sec-head .btn{min-height:48px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:14px}
+  .cat-band,.steps{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}
+  .card{padding:18px}
+  .card p{font-size:.95rem}
+  .cat-card{padding:20px}
+  .note-band{padding:20px 18px}
+  .page-head{padding:30px 0 4px}
+  .page-head h1{font-size:1.7rem}
+  .filter-row{gap:8px}
+  .fbtn{flex:1 1 auto;padding:10px 12px}
+  .empty-state{padding:26px 18px}
+  /* tool pages */
+  .crumbs{padding-top:18px;font-size:.88rem}
+  .tool-head h1{font-size:1.65rem}
+  .tool-head p{font-size:1rem;margin-bottom:18px}
+  .panel{padding:18px 16px;border-radius:14px}
+  input[type=number],input[type=date],input[type=text],select,textarea{min-height:52px;padding:13px}
+  .actions .btn{flex:1 1 140px;min-height:52px}
+  .res-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .res-actions .btn{min-height:50px;padding:10px 8px}
+  .res-actions .btn:last-child{grid-column:1/-1}
+  .rrow.hot{padding:13px 12px}
+  .rrow.hot .v{font-size:1.18rem}
+  .prose h2{font-size:1.3rem;margin:30px 0 10px}
+  .prose p,.prose li{font-size:1rem;line-height:1.65}
+  .prose ol,.prose ul{padding-left:22px}
+  .formula{padding:16px}
+  .formula .f{font-size:.92rem}
+  .example{padding:16px}
+  .cta-band{padding:20px}
+  .cta-band .btn{width:100%;min-height:52px}
+  /* scientific calculator keypad */
+  .calc-display{padding:16px;min-height:88px}
+  .calc-display .val{font-size:1.7rem}
+  .calc-display .expr{font-size:.92rem}
+  .keypad{gap:7px}
+  .keypad button{min-height:56px;padding:10px 2px;font-size:.92rem}
+  /* footer */
+  footer{padding:36px 0 26px;margin-top:48px}
+  .foot-grid{gap:22px 18px}
+  .foot-grid>div:first-child{grid-column:1/-1}
+  .foot-bottom{flex-direction:column;gap:8px}
+}
+@media (max-width:560px){
   .two{grid-template-columns:1fr}
-  .foot-grid{grid-template-columns:1fr}
-  .hero{padding:38px 0 34px}
-  .panel{padding:18px}
-  .keypad button{padding:12px 2px;font-size:.88rem}
+  .swap-btn{width:100%}
+}
+@media (max-width:420px){
+  .rrow{flex-direction:column;gap:2px;padding:10px 2px}
+  .rrow .v{text-align:left}
+  .rrow.hot{gap:3px}
+  .rrow.hot .v{font-size:1.25rem}
+}
+@media (max-width:400px){
+  .wrap{padding:0 14px}
+  .brand .word{font-size:1.12rem}
+  .mark{width:36px;height:36px;border-radius:10px}
+  nav.main a{font-size:.84rem;padding:9px 2px}
+  .hero h1{font-size:1.72rem}
+  .hero-stats{gap:12px}
+  .card{padding:16px}
+  .panel{padding:16px 14px}
+  .keypad{gap:6px}
+  .keypad button{min-height:54px;font-size:.88rem}
+  .actions .btn{flex-basis:120px}
 }
 @media print{
   header.top,footer,.actions,.res-actions,.crumbs,nav.main,.theme-btn{display:none!important}
@@ -1348,6 +1485,8 @@ function route(override){
   if(parts.length===0){
     document.title="CalcHub — Free Online Calculators & Financial Tools";
     setNav("home"); app.innerHTML=homeHTML();
+    if(window.matchMedia&&window.matchMedia("(max-width:640px)").matches)
+      $("#heroQ").placeholder="Search tools — loan, zakat, tax…";
     var form=$("#heroSearch");
     form.addEventListener("submit",function(e){
       e.preventDefault();
