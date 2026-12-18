@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://calchub-kappa-lyart.vercel.app/sitemap.xml
