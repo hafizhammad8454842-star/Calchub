@@ -1,53 +1,224 @@
 
 {
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/calculator.html", "destination": "/calculator", "permanent": true },
-    { "source": "/profit-calculator.html", "destination": "/profit-calculator", "permanent": true },
-    { "source": "/currency-converter.html", "destination": "/currency-converter", "permanent": true },
-    { "source": "/zakat-calculator.html", "destination": "/zakat-calculator", "permanent": true },
-    { "source": "/loan-calculator.html", "destination": "/loan-calculator", "permanent": true },
-    { "source": "/savings-calculator.html", "destination": "/savings-calculator", "permanent": true },
-    { "source": "/compound-interest-calculator.html", "destination": "/compound-interest-calculator", "permanent": true },
-    { "source": "/percentage-calculator.html", "destination": "/percentage-calculator", "permanent": true },
-    { "source": "/discount-calculator.html", "destination": "/discount-calculator", "permanent": true },
-    { "source": "/sales-tax-calculator.html", "destination": "/sales-tax-calculator", "permanent": true },
-    { "source": "/break-even-calculator.html", "destination": "/break-even-calculator", "permanent": true },
-    { "source": "/age-calculator.html", "destination": "/age-calculator", "permanent": true },
-    { "source": "/date-calculator.html", "destination": "/date-calculator", "permanent": true },
-    { "source": "/tools.html", "destination": "/tools", "permanent": true },
-    { "source": "/calculators.html", "destination": "/calculators", "permanent": true },
-    { "source": "/finance.html", "destination": "/finance", "permanent": true },
-    { "source": "/articles.html", "destination": "/articles", "permanent": true },
-    { "source": "/about.html", "destination": "/about", "permanent": true },
-    { "source": "/contact.html", "destination": "/contact", "permanent": true },
-    { "source": "/privacy.html", "destination": "/privacy", "permanent": true },
-    { "source": "/terms.html", "destination": "/terms", "permanent": true },
-    { "source": "/disclaimer.html", "destination": "/disclaimer", "permanent": true }
+    {
+      "source": "/guides/:slug/",
+      "destination": "/guides/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/:page/",
+      "destination": "/:page",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/calculator.html",
+      "destination": "/calculator",
+      "permanent": true
+    },
+    {
+      "source": "/profit-calculator.html",
+      "destination": "/profit-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/currency-converter.html",
+      "destination": "/currency-converter",
+      "permanent": true
+    },
+    {
+      "source": "/zakat-calculator.html",
+      "destination": "/zakat-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/loan-calculator.html",
+      "destination": "/loan-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/savings-calculator.html",
+      "destination": "/savings-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/compound-interest-calculator.html",
+      "destination": "/compound-interest-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/percentage-calculator.html",
+      "destination": "/percentage-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/discount-calculator.html",
+      "destination": "/discount-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/sales-tax-calculator.html",
+      "destination": "/sales-tax-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/break-even-calculator.html",
+      "destination": "/break-even-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/age-calculator.html",
+      "destination": "/age-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/date-calculator.html",
+      "destination": "/date-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools.html",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/calculators.html",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/finance.html",
+      "destination": "/finance",
+      "permanent": true
+    },
+    {
+      "source": "/articles.html",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/disclaimer.html",
+      "destination": "/disclaimer",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/guides/:slug", "destination": "/guide-:slug.html" },
-    { "source": "/calculator", "destination": "/calculator.html" },
-    { "source": "/profit-calculator", "destination": "/profit-calculator.html" },
-    { "source": "/currency-converter", "destination": "/currency-converter.html" },
-    { "source": "/zakat-calculator", "destination": "/zakat-calculator.html" },
-    { "source": "/loan-calculator", "destination": "/loan-calculator.html" },
-    { "source": "/savings-calculator", "destination": "/savings-calculator.html" },
-    { "source": "/compound-interest-calculator", "destination": "/compound-interest-calculator.html" },
-    { "source": "/percentage-calculator", "destination": "/percentage-calculator.html" },
-    { "source": "/discount-calculator", "destination": "/discount-calculator.html" },
-    { "source": "/sales-tax-calculator", "destination": "/sales-tax-calculator.html" },
-    { "source": "/break-even-calculator", "destination": "/break-even-calculator.html" },
-    { "source": "/age-calculator", "destination": "/age-calculator.html" },
-    { "source": "/date-calculator", "destination": "/date-calculator.html" },
-    { "source": "/tools", "destination": "/tools.html" },
-    { "source": "/calculators", "destination": "/calculators.html" },
-    { "source": "/finance", "destination": "/finance.html" },
-    { "source": "/articles", "destination": "/articles.html" },
-    { "source": "/about", "destination": "/about.html" },
-    { "source": "/contact", "destination": "/contact.html" },
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/terms", "destination": "/terms.html" },
-    { "source": "/disclaimer", "destination": "/disclaimer.html" }
+    {
+      "source": "/guides/:slug",
+      "destination": "/guide-:slug.html"
+    },
+    {
+      "source": "/calculator",
+      "destination": "/calculator.html"
+    },
+    {
+      "source": "/profit-calculator",
+      "destination": "/profit-calculator.html"
+    },
+    {
+      "source": "/currency-converter",
+      "destination": "/currency-converter.html"
+    },
+    {
+      "source": "/zakat-calculator",
+      "destination": "/zakat-calculator.html"
+    },
+    {
+      "source": "/loan-calculator",
+      "destination": "/loan-calculator.html"
+    },
+    {
+      "source": "/savings-calculator",
+      "destination": "/savings-calculator.html"
+    },
+    {
+      "source": "/compound-interest-calculator",
+      "destination": "/compound-interest-calculator.html"
+    },
+    {
+      "source": "/percentage-calculator",
+      "destination": "/percentage-calculator.html"
+    },
+    {
+      "source": "/discount-calculator",
+      "destination": "/discount-calculator.html"
+    },
+    {
+      "source": "/sales-tax-calculator",
+      "destination": "/sales-tax-calculator.html"
+    },
+    {
+      "source": "/break-even-calculator",
+      "destination": "/break-even-calculator.html"
+    },
+    {
+      "source": "/age-calculator",
+      "destination": "/age-calculator.html"
+    },
+    {
+      "source": "/date-calculator",
+      "destination": "/date-calculator.html"
+    },
+    {
+      "source": "/tools",
+      "destination": "/tools.html"
+    },
+    {
+      "source": "/calculators",
+      "destination": "/calculators.html"
+    },
+    {
+      "source": "/finance",
+      "destination": "/finance.html"
+    },
+    {
+      "source": "/articles",
+      "destination": "/articles.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "/disclaimer.html"
+    }
   ]
 }
