@@ -790,16 +790,15 @@ var TOOLS=[
    if(d<0){ m--; d+=new Date(b.getFullYear(),b.getMonth(),0).getDate(); }
    if(m<0){ y--; m+=12; }
    var biz=0, wknd=0, cur=new Date(a);
-   var total=Math.round((b-a)/86400000);
-   for(var i=0;i<total;i++){ cur.setDate(cur.getDate()+1); var dow=cur.getDay();
-     if(dow===0||dow===6) wknd++; else biz++; }
+   for(var i=0;i<days;i++){ var dow=cur.getDay();
+     if(dow===0||dow===6) wknd++; else biz++; cur.setDate(cur.getDate()+1); }
    return {rows:[["Total days",(sign<0?"−":"")+int(days)+" days",1],
-     ["Exact span",y+" years, "+m+" months, "+d+" days"],
-     ["Weeks",int(Math.floor(days/7))+" weeks, "+(days%7)+" days"],
+     ["Exact span",(sign<0?"−":"")+y+" years, "+m+" months, "+d+" days"],
+     ["Weeks",(sign<0?"−":"")+int(Math.floor(days/7))+" weeks, "+(days%7)+" days"],
      ["Business days (Mon–Fri)",int(biz)],["Weekend days",int(wknd)],
-     ["Start day",a.toLocaleDateString("en-US",{weekday:"long"})],
-     ["End day",b.toLocaleDateString("en-US",{weekday:"long"})]],
-    summary:int(days)+" days between "+dateStr(a)+" and "+dateStr(b),
+     ["Start day",s.toLocaleDateString("en-US",{weekday:"long"})],
+     ["End day",e.toLocaleDateString("en-US",{weekday:"long"})]],
+    summary:(sign<0?"−":"")+int(days)+" days between "+dateStr(s)+" and "+dateStr(e),
     note:"Business days exclude Saturdays and Sundays but not public holidays, which vary by country and state."};},
  how:["Choose the start date and the end date.","Pick whether to include both endpoints — contracts often count inclusively, deadlines usually do not.","Read total days, the exact span and business days."],
  formula:["Days = End date − Start date","Business days = total days − Saturdays and Sundays"],
