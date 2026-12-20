@@ -904,9 +904,9 @@ contact:{title:"Contact Us",body:
 privacy:{title:"Privacy Policy",body:
  "<p><em>Last updated: December 2026.</em></p>"+
  "<h2>The short version</h2><p>CalcHub calculators run entirely in your browser. The numbers you enter are processed on your device and are not sent to, or stored on, our servers. There are no accounts and no sign-up.</p>"+
- "<h2>What we collect</h2><p>We do not collect personal information through the tools. Like most websites, our hosting provider may keep standard server logs (IP address, browser type, pages visited) for security and reliability. If analytics or advertising are added in future, this policy will be updated before they go live, and any cookies they use will be described here.</p>"+
+ "<h2>What we collect</h2><p>The calculators work entirely in your browser: the numbers you enter are processed locally and are never sent to our servers or to Google Analytics. Like most websites, our hosting provider may keep standard server logs (IP address, browser type, pages visited) for security and reliability. We use Google Analytics 4 as described in \"Analytics\" below. If advertising is added in future, this policy will be updated before it goes live.</p><h2>Analytics</h2><p>We use Google Analytics 4 (by Google LLC) to understand how CalcHub is used. Google Analytics uses cookies to collect website usage data, which may include pages visited, approximate location (country or region), device and browser information, and pseudonymous identifiers. That is all we use Google Analytics for: counting users, seeing where they come from, and seeing which countries they are in. We do not intentionally send calculator input values or calculated results to Google Analytics. Google Analytics only loads after you accept cookies in the banner at the bottom of the page. You can change or withdraw your consent at any time with the \"Cookie Settings\" link in the footer. You can also block Google Analytics with a browser extension or your browser's tracking protection; CalcHub keeps working normally.</p>"+
  "<h2>Currency rates</h2><p>The currency converter requests exchange rates from a third-party rates API. That request contains no personal data and none of your entered amounts — only a request for the public rate table.</p>"+
- "<h2>Your choices</h2><p>Calculation history exists only while the page is open and disappears when you close it. You can clear it at any time with the clear button on each tool. Questions about this policy can be sent via the <a href='/contact'>Contact page</a>.</p>"},
+ "<h2>Your choices</h2><p>Calculation history exists only while the page is open and disappears when you close it. You can clear it at any time with the clear button on each tool. Use the \"Cookie Settings\" link in the footer to change or withdraw your cookie consent at any time. Questions about this policy can be sent via the <a href='/contact'>Contact page</a>.</p>"},
 terms:{title:"Terms & Conditions",body:
  "<p><em>Last updated: December 2026.</em></p>"+
  "<h2>Using CalcHub</h2><p>By using this website you agree to these terms. All calculators and articles are provided free of charge for personal and business planning use. You may link to any tool or guide.</p>"+
@@ -1684,6 +1684,142 @@ function route(override){
 })();
 
 
+</script>
+<!-- CalcHub analytics: GA4 only, page_view only. Loads only after the visitor accepts cookies. -->
+<script>
+(function () {
+  var GA_ID = 'G-90T3QXTT7K';   /* the only placeholder: replaced with the real Measurement ID during the build */
+  /* GA4 session cookie name: "_ga_" + Measurement ID WITHOUT the "G-" prefix.
+     Example: GA_ID "G-ABC123DEF4" -> cookie "_ga_ABC123DEF4". */
+  var GA_SUFFIX = GA_ID.replace(/^G-/, '');
+  var CONSENT_KEY = 'calchub_consent_v1';
+  var hadChoice = false;
+
+  /* --- consent storage --- */
+  function readConsent() {
+    try { var s = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null'); return s && s.choice; } catch (e) { return null; }
+  }
+  function saveConsent(choice) {
+    try { localStorage.setItem(CONSENT_KEY, JSON.stringify({ choice: choice, date: new Date().toISOString() })); } catch (e) {}
+  }
+
+  /* --- GA4 loader (async; page_view fires automatically; no other events) --- */
+  function loadGA() {
+    if (window.__calchubGA) { return; }
+    window.__calchubGA = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    /* send_page_view: true is GA4's default, stated explicitly here so the code
+       itself documents the scope: page_view is the only event this tag sends. */
+    gtag('config', GA_ID, { send_page_view: true });
+    var s = document.createElement('script'); s.async = 1; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+
+  /* --- withdrawal: stop GA4 and delete its cookies --- */
+  function deleteCookie(name) {
+    var expires = '; expires=Thu, 01 Jan 1970 00:00:00 UTC';
+    [location.hostname, '.' + location.hostname, ''].forEach(function (d) {
+      document.cookie = name + '=' + expires + '; path=/' + (d ? '; domain=' + d : '');
+    });
+  }
+  function withdrawGA() {
+    if (typeof gtag === 'function') {
+      gtag('consent', 'update', { 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'analytics_storage': 'denied' });
+    }
+    /* GA4 cookies on this site: "_ga" (user ID), "_ga_<container-id>" (session state),
+       "_gid" (set by older tags, if present). All are first-party, not HttpOnly, so deletion works. */
+    ['_ga', '_ga_' + GA_SUFFIX, '_gid'].forEach(deleteCookie);
+    document.cookie.split(';').forEach(function (c) {   /* any _gac_ / _gcl_ cookies, if present */
+      var n = c.split('=')[0].trim();
+      if (n.indexOf('_gac_') === 0 || n.indexOf('_gcl') === 0) deleteCookie(n);
+    });
+  }
+
+  /* --- banner styles (injected by this block; no existing CSS is modified) --- */
+  function ensureConsentCSS() {
+    if (document.getElementById('calchub-consent-css')) { return; }
+    var css =
+      '#calchub-consent{box-sizing:border-box;position:fixed;left:0;right:0;bottom:0;z-index:9999;' +
+      'background:var(--surface,#fff);color:var(--ink,#111);' +
+      'border-top:1px solid var(--line,#ddd);box-shadow:0 -4px 24px rgba(0,0,0,.15);' +
+      'padding:14px 16px;font-size:15px;line-height:1.5;}' +
+      '#calchub-consent p{margin:0 0 10px;max-width:900px;}' +
+      '#calchub-consent .consent-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}' +
+      '#calchub-consent .consent-actions a{color:var(--teal,#0a7c6c);text-decoration:underline;}' +
+      '#calchub-consent .btn:focus-visible,#calchub-consent a:focus-visible{outline:2px solid var(--teal,#0a7c6c);outline-offset:2px;}' +
+      '@media (max-width:480px){' +
+      '#calchub-consent{padding:12px 14px;font-size:14px;}' +
+      '#calchub-consent .consent-actions .btn{flex:1 1 auto;text-align:center;}' +
+      '}';
+    var st = document.createElement('style');
+    st.id = 'calchub-consent-css';
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+
+  /* --- consent banner --- */
+  function showBanner() {
+    if (document.getElementById('calchub-consent')) { return; }
+    var bar = document.createElement('div');
+    bar.id = 'calchub-consent';
+    bar.setAttribute('role', 'dialog');
+    bar.setAttribute('aria-label', 'Cookie consent');
+    bar.innerHTML =
+      '<p>With your permission, we use Google Analytics cookies to understand CalcHub visitors and traffic.</p>' +
+      '<div class="consent-actions">' +
+      '<button type="button" class="btn" data-choice="granted">Accept</button>' +
+      '<button type="button" class="btn ghost" data-choice="denied">Reject</button>' +
+      '<a href="/privacy">Privacy Policy</a>' +
+      '</div>';
+    bar.addEventListener('click', function (e) {
+      var t = e.target;
+      var choice = t && t.getAttribute ? t.getAttribute('data-choice') : null;
+      if (!choice) { return; }
+      var changing = hadChoice;
+      saveConsent(choice);
+      bar.remove();
+      /* Changing consent reloads the page (see plan section 8). Any values typed into
+         a calculator that have not been saved are cleared by the reload, exactly as
+         if the visitor had pressed refresh. Saved history is not affected. */
+      if (choice === 'denied') {
+        withdrawGA();
+        if (changing) { location.reload(); }
+      } else {
+        if (changing) { location.reload(); }
+        else { loadGA(); }
+      }
+    });
+    document.body.appendChild(bar);
+  }
+
+  /* --- footer "Cookie Settings" link --- */
+  function addSettingsLink() {
+    if (document.getElementById('calchub-cookie-settings')) { return; }
+    var grid = document.querySelector('footer .foot-grid');
+    if (!grid) { return; }
+    var a = document.createElement('a');
+    a.id = 'calchub-cookie-settings';
+    a.href = '#';
+    a.textContent = 'Cookie Settings';
+    a.addEventListener('click', function (e) { e.preventDefault(); showBanner(); });
+    grid.appendChild(a);
+  }
+
+  /* --- start --- */
+  var consent = readConsent();
+  hadChoice = !!consent;
+  ensureConsentCSS();
+  addSettingsLink();
+  if (consent === 'granted') {
+    loadGA();
+  } else if (consent === 'denied') {
+    /* Nothing loads. No tracking requests, no cookies. */
+  } else {
+    showBanner();
+  }
+})();
 </script>
 </body>
 </html>
